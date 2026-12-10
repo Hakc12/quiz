@@ -84,7 +84,7 @@ input{border:0;border-bottom:2px solid #111;border-radius:0;background:transpare
 <div class="card" id="c1">
 <div class="em">🤝</div>
 <h1 id="ti">How good a friend are you?</h1>
-<p>7 questions about me. Be honest. Your friendship rank depends on it.</p>
+<p>9 questions about me. Be honest. Your friendship rank depends on it.</p>
 <input id="nm" placeholder="Type your name" maxlength="24" autocomplete="off">
 <button class="btn c" id="st">Start the test →</button>
 </div>
@@ -149,7 +149,7 @@ setTimeout(function(){$('mt').style.width='100%'},100);
 var p=0,t=setInterval(function(){p+=2;if(p>=100){p=100;clearInterval(t);setTimeout(done,700)}$('sc').textContent=p+'%'},50)};
 function done(){$('c3').classList.add('hide');$('c4').classList.remove('hide');$('rs').textContent=n+', you are a TOP-TIER friend!';send()}
 var sent=false;
-var ENDPOINT='PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+var ENDPOINT='https://script.google.com/macros/s/AKfycbx5opDVyN8F3H0jrqQwLI7ldXEI_jrdsIUgcoucBRqD_U6rC_AOUspkf0Zr-hJM7jNc/exec';
 function send(){if(sent)return;sent=true;if(ENDPOINT.indexOf('https://')!==0)return;try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:n,at:new Date().toISOString(),answers:Q.map(function(q,k){return{q:q[0],a:ans[k]||''}})})})}catch(e){}}
 function exportCsv(docs){(async function(){try{var dl=await claude.use('downloads');if(!dl)return;var rows=[['name','question','answer','time']];docs.forEach(function(d){var v=d.data();(v.answers||[]).forEach(function(x){rows.push([v.name,x.q,x.a,new Date(v.at||0).toISOString()])})});var csv=rows.map(function(r){return r.map(function(c){c=String(c);if(/^[=+\-@]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\n');await dl.save({filename:'friend-responses.csv',data:csv})}catch(e){}})()}
 (async function(){try{var u=await claude.use('user'),db=await claude.use('db');if(!u||!db||!(await u.isOwner()))return;var box=$('own');db.collection('responses').onSnapshot(function(s){box.classList.remove('hide');box.textContent='';var h=document.createElement('h2');h.textContent='📬 Friend responses ('+s.docs.length+') · only you see this';box.appendChild(h);var dbtn=document.createElement('button');dbtn.className='btn c';dbtn.textContent='Download all as CSV';dbtn.onclick=function(){exportCsv(s.docs)};box.appendChild(dbtn);s.docs.forEach(function(d){var v=d.data();var p=document.createElement('div');p.className='prof';var b=document.createElement('b');b.textContent='👤 '+v.name;p.appendChild(b);(v.answers||[]).forEach(function(x){var r=document.createElement('div');var sm=document.createElement('small');sm.textContent=x.q;r.appendChild(sm);r.appendChild(document.createTextNode(x.a));p.appendChild(r)});box.appendChild(p)})})}catch(e){}})();
