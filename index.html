@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Good a Friend Are You?</title>
+<meta name="claude:search" content="A playful friendship quiz: how well do you know me? The visitor enters their name and answers seven multiple-choice questions about the person who sent the link, with funny feedback after each answer. A friendship score is calculated at the end. Looks like a bright purple and orange gradient with big rounded buttons and confetti. Also known as a best friend quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+:root{--card:#fffaf0;--ink:#2a1b3d;--a:#7c3aed;--b:#ff7a18;--ok:#16a34a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#251a3a;--ink:#f6efff}}
+:root[data-theme="dark"]{--card:#251a3a;--ink:#f6efff}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:'Trebuchet MS',Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#7c3aed,#d946ef 45%,#ff7a18);background-attachment:fixed;display:flex;justify-content:center;overflow-x:hidden}
+.fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl span{position:absolute;bottom:-40px;font-size:30px;opacity:.5;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+main{position:relative;z-index:1;width:100%;max-width:440px;padding:16px}
+.card{background:var(--card);border-radius:22px;padding:22px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3);text-align:center;margin-top:8px;animation:pop .4s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+h1{margin:6px 0;font-size:1.9rem;line-height:1.1}
+h2{margin:6px 0 14px;font-size:1.35rem;line-height:1.25}
+.em{font-size:4rem;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(5deg)}}
+.pg{height:10px;background:rgba(255,255,255,.35);border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.pg i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+.cn{color:#fff;font-weight:bold;font-size:.85rem;text-align:center}
+input{width:100%;padding:14px;font:inherit;font-size:1.1rem;border:3px solid var(--a);border-radius:14px;margin:10px 0;text-align:center;background:#fff;color:#222}
+.btn{display:block;width:100%;padding:14px;margin:8px 0;font:inherit;font-size:1.05rem;font-weight:bold;border:0;border-radius:14px;background:var(--a);color:#fff;cursor:pointer;box-shadow:0 4px 0 #4c1d95;text-align:left}
+.btn.c{text-align:center;background:linear-gradient(var(--b),#e85d00);box-shadow:0 4px 0 #9a3c00;font-size:1.2rem}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn[disabled]{opacity:.5}
+.fb{min-height:2.6em;font-weight:bold;color:var(--ok);margin:8px 0}
+.mt{height:26px;background:#e5e0ee;border-radius:14px;overflow:hidden;margin:12px 0}
+.mt i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),#ffd23f);transition:width 2.4s}
+.big{font-size:3.2rem;font-weight:bold;color:var(--a)}
+.hide{display:none}
+.prof{text-align:left;background:rgba(124,58,237,.1);border:2px dashed var(--a);border-radius:14px;padding:12px;margin:10px 0;font-size:.95rem}
+.prof>b{display:block;font-size:1.25rem;margin-bottom:6px}
+.prof div{margin:6px 0;font-weight:bold}
+.prof small{display:block;font-weight:normal;opacity:.7}
+.stamp{display:inline-block;border:4px solid #dc2626;color:#dc2626;font-size:1.7rem;font-weight:bold;padding:4px 12px;border-radius:8px;transform:rotate(-6deg);margin:6px 0 10px}
+.bk{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);right:10px;z-index:4;padding:10px 14px;font:inherit;font-weight:bold;border:0;border-radius:20px;background:#fff;color:#111;cursor:pointer}
+.mod{position:fixed;inset:0;z-index:10;background:#000;display:none}
+.mod.on{display:block}
+.mod iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mod h3{position:absolute;top:0;left:0;right:0;z-index:3;margin:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;background:rgba(0,0,0,.6);color:#fff;text-align:center;pointer-events:none;font-size:1.1rem}
+.mod a{position:absolute;bottom:0;left:0;right:0;z-index:3;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 12px);text-align:center;background:rgba(0,0,0,.6);color:#9fc2ff}
+/* monochrome editorial theme */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--card:#f6f6f4;--ink:#111;--a:#111;--b:#111;--ok:#111}
+body{background:#050505 radial-gradient(ellipse at 50% -10%,#3a3a3a 0%,#0b0b0b 62%);background-attachment:fixed;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#111}
+.fl,.em{display:none}
+main{padding-top:calc(24px + env(safe-area-inset-top,0px))}
+.card{background:#f6f6f4;color:#111;border-radius:3px;border:1px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 7px rgba(255,255,255,.06);padding:30px 24px;text-align:left}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;letter-spacing:-.4px}
+h1{font-size:2.05rem;border-bottom:1px solid #111;padding-bottom:14px;margin-bottom:14px}
+h2{font-size:1.45rem}
+.cn{color:#bdbdbd;text-transform:uppercase;letter-spacing:3px;font-size:.7rem;text-align:left}
+.pg{height:2px;background:#3a3a3a;border-radius:0}.pg i{background:#fff}
+input{border:0;border-bottom:2px solid #111;border-radius:0;background:transparent;color:#111;text-align:left;padding:12px 2px}
+.btn{background:#fff;color:#111;border:1px solid #111;border-radius:2px;box-shadow:none;font-weight:normal;padding:14px 16px;transition:background .15s,color .15s}
+.btn:hover:not([disabled]){background:#111;color:#fff}
+.btn.c{background:#111;color:#fff;text-align:center;text-transform:uppercase;letter-spacing:2px;font-size:.85rem;box-shadow:none}
+.btn.c:hover:not([disabled]){background:#fff;color:#111}
+.btn:active{transform:none;box-shadow:none}
+.fb{color:#111;font-family:Georgia,serif;font-style:italic;font-weight:normal}
+.mt{background:#d8d8d4;border-radius:0;height:6px}.mt i{background:#111}
+.big{color:#111;font-family:Georgia,serif;font-weight:normal}
+.stamp{border-color:#111;color:#111;border-radius:0;letter-spacing:3px}
+.prof{border:1px solid #111;background:transparent;border-radius:0}
+.bk{border-radius:0}
+.stamp.hide{display:none}
+@media (min-width:700px){main{max-width:560px}.card{padding:40px 36px}h1{font-size:2.5rem}h2{font-size:1.7rem}.btn{font-size:1.1rem}}
+@media (max-width:360px){h1{font-size:1.6rem}.card{padding:22px 16px}.btn{font-size:.95rem}}
+</style>
+</head>
+<body>
+<div class="fl" id="fl"></div>
+<main>
+<div class="cn hide" id="cn"></div><div class="pg hide" id="pgw"><i id="pg"></i></div>
+<div class="card hide" id="own"></div>
+<div class="card" id="c1">
+<div class="em">🤝</div>
+<h1 id="ti">How good a friend are you?</h1>
+<p>7 questions about me. Be honest. Your friendship rank depends on it.</p>
+<input id="nm" placeholder="Type your name" maxlength="24" autocomplete="off">
+<button class="btn c" id="st">Start the test →</button>
+</div>
+<div class="card hide" id="c2"><h2 id="q"></h2><div id="op"></div><div class="fb" id="fb"></div><button class="btn c hide" id="nx">Next →</button></div>
+<div class="card hide" id="c3">
+<div class="em">🧮</div><h2>Calculating your friendship score…</h2>
+<div class="mt"><i id="mt"></i></div><div class="big" id="sc">0%</div>
+</div>
+<div class="card hide" id="c4">
+<div class="em">🏆</div><h1 id="rs"></h1>
+<div class="stamp hide" id="stamp">RICKROLLED 🎤</div><div id="prof"></div><p id="pt">You passed! Your official <b>Friendship Certificate</b> is ready. Press the button to unlock it.</p>
+<button class="btn c" id="go">🎁 Unlock my certificate</button>
+</div>
+</main>
+<div class="mod" id="mod"><h3 id="th"></h3><button class="bk" id="bk">Continue →</button><div id="fr"></div><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener">Video not playing? Tap here to see your certificate</a></div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var P=new URLSearchParams(location.search);
+var ME=(P.get('me')||'me').slice(0,24);
+/* EDIT THE QUESTIONS HERE: [question, [options]] — every answer is fine, this is a prank! */
+var Q=[
+["What is my go-to snack at 2 AM?",["Cereal straight from the box","Leftover pizza","Instant noodles","Nothing. I’m a sleeping angel"]],
+["How long do I usually take to reply to a text?",["3 seconds","3 hours","3 days","Seen. Never replied."]],
+["What superpower would I pick?",["Flying","Invisibility","Teleportation","Free Wi-Fi everywhere"]],
+["What do I do when I’m hungry?",["Get dramatic","Go silent","Order food immediately","Eat your food"]],
+["What’s my most-used emoji?",["😂","💀","🥹","👍"]],
+["Where is my dream holiday?",["A beach","Mountains","Japan","My bed"]],
+["What do I say right before a bad idea?",["“Trust me.”","“Hold my drink.”","“What could go wrong?”","“It’ll be fine.”"]]
+];
+Q=[
+["What is my full name?","text"],
+["Do you actually know me?",["Yes, like the back of my hand","Kind of","Barely","Who are you again?"]],
+["What is my favourite movie?",["Bleeder","Bleeder (obviously)","Some random Marvel film","Anything but Bleeder"]],
+["How long have we known each other?",["Less than a year","1 to 3 years","3 to 10 years","Since forever"]],
+["Do I like being alone or being social?",["Alone, leave me be","Social butterfly","Social for 20 minutes, then I vanish","Depends on the snacks"]],
+["Do you think I am gay?",["Yes","No","None of my business","I love you either way"]],
+["How dumb do you think I am?",["Not at all, genius","A little","Dumb as a rock","Dumber than a goldfish"]],
+["Who is my crush?",["Emma Watson","Nobody, I’m unbothered","Someone in this class","Classified information"]],
+["Any remarks or a message for me?","text"]
+];
+var FB=["Interesting choice. I’ll allow it.","Correct! (I’m not telling.)","Wow, you know me too well.","Suspicious… but okay.","That’s exactly what I’d say about you.","Close enough. Friendship points added.","Legendary answer."];
+var f=$('fl'),em=['💜','🎉','⭐','🤝','🎈'];
+for(var i=0;i<14;i++){var s=document.createElement('span');s.textContent=em[i%5];s.style.left=(i*7.5)+'%';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';f.appendChild(s)}
+if(ME!=='me')$('ti').textContent='How good a friend are you to '+ME+'?';
+var n='Friend',i=0,ans=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+$('st').onclick=function(){n=$('nm').value.trim()||'Friend';$('c1').classList.add('hide');$('cn').classList.remove('hide');$('pgw').classList.remove('hide');show()};
+function show(){
+$('c2').classList.remove('hide');$('c2').style.animation='none';void $('c2').offsetWidth;$('c2').style.animation='';
+$('q').textContent=Q[i][0];$('fb').textContent='';$('nx').classList.add('hide');
+$('cn').textContent='Question '+(i+1)+' of '+Q.length;$('pg').style.width=(i/Q.length*100)+'%';
+var o=$('op');o.innerHTML='';
+if(Q[i][1]==='text'){var inp=document.createElement('input');inp.placeholder='Type here…';inp.maxLength=300;var sb=document.createElement('button');sb.className='btn c';sb.textContent='Submit';sb.onclick=function(){ans[i]=inp.value.trim()||'(left blank)';inp.disabled=true;sb.disabled=true;$('fb').textContent='Noted. Checking with the real me…';$('nx').classList.remove('hide');$('nx').textContent=i===Q.length-1?'See my score →':'Next →'};o.appendChild(inp);o.appendChild(sb);return}
+Q[i][1].forEach(function(t){var b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=function(){
+ans[i]=t;[].forEach.call(o.children,function(x){x.disabled=true});
+$('fb').textContent=FB[Math.floor(Math.random()*FB.length)];$('nx').classList.remove('hide');
+$('nx').textContent=i===Q.length-1?'See my score →':'Next →'};o.appendChild(b)})}
+$('nx').onclick=function(){i++;if(i<Q.length){show();return}
+$('c2').classList.add('hide');$('cn').classList.add('hide');$('pgw').classList.add('hide');$('c3').classList.remove('hide');
+setTimeout(function(){$('mt').style.width='100%'},100);
+var p=0,t=setInterval(function(){p+=2;if(p>=100){p=100;clearInterval(t);setTimeout(done,700)}$('sc').textContent=p+'%'},50)};
+function done(){$('c3').classList.add('hide');$('c4').classList.remove('hide');$('rs').textContent=n+', you are a TOP-TIER friend!';send()}
+var sent=false;
+var ENDPOINT='PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+function send(){if(sent)return;sent=true;if(ENDPOINT.indexOf('https://')!==0)return;try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:n,at:new Date().toISOString(),answers:Q.map(function(q,k){return{q:q[0],a:ans[k]||''}})})})}catch(e){}}
+function exportCsv(docs){(async function(){try{var dl=await claude.use('downloads');if(!dl)return;var rows=[['name','question','answer','time']];docs.forEach(function(d){var v=d.data();(v.answers||[]).forEach(function(x){rows.push([v.name,x.q,x.a,new Date(v.at||0).toISOString()])})});var csv=rows.map(function(r){return r.map(function(c){c=String(c);if(/^[=+\-@]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\n');await dl.save({filename:'friend-responses.csv',data:csv})}catch(e){}})()}
+(async function(){try{var u=await claude.use('user'),db=await claude.use('db');if(!u||!db||!(await u.isOwner()))return;var box=$('own');db.collection('responses').onSnapshot(function(s){box.classList.remove('hide');box.textContent='';var h=document.createElement('h2');h.textContent='📬 Friend responses ('+s.docs.length+') · only you see this';box.appendChild(h);var dbtn=document.createElement('button');dbtn.className='btn c';dbtn.textContent='Download all as CSV';dbtn.onclick=function(){exportCsv(s.docs)};box.appendChild(dbtn);s.docs.forEach(function(d){var v=d.data();var p=document.createElement('div');p.className='prof';var b=document.createElement('b');b.textContent='👤 '+v.name;p.appendChild(b);(v.answers||[]).forEach(function(x){var r=document.createElement('div');var sm=document.createElement('small');sm.textContent=x.q;r.appendChild(sm);r.appendChild(document.createTextNode(x.a));p.appendChild(r)});box.appendChild(p)})})}catch(e){}})();
+$('bk').onclick=function(){$('fr').innerHTML='';$('mod').className='mod';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}$('stamp').classList.remove('hide');$('rs').textContent=n+' got rickrolled!';$('pt').textContent='Never gonna give you up. Screenshot this and post it!';$('go').classList.add('hide')};
+$('go').onclick=function(){
+$('th').textContent='🏆 Certificate for '+n+' 🏆';
+$('fr').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0" title="Certificate" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+$('mod').className='mod on';
+try{var d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(function(){})}catch(e){}};
+})();
+</script>
+</body>
+</html>
